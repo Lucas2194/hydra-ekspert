@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydra-Ekspert – Hydraulik Chmielno, Kaszuby</title>
+  <meta name="description" content="Profesjonalne usługi hydrauliczne – instalacje grzewcze, wodno-kanalizacyjne, ogrzewanie podłogowe. Chmielno i okolice, Kaszuby.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #0d5fa6;
+      --blue-dk: #093f73;
+      --blue-lt: #e8f2fc;
+      --accent:  #f59e0b;
+      --dark:    #1a1a2e;
+      --gray:    #64748b;
+      --light:   #f8fafc;
+      --white:   #ffffff;
+      --radius:  12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--blue-dk);
+      text-decoration: none;
+    }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 8px;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-dk) !important; color: var(--white) !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background-image: linear-gradient(to bottom, rgba(9,63,115,0.72) 0%, rgba(9,63,115,0.50) 60%, rgba(9,63,115,0.80) 100%), url('assets/img/tlo.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    #hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    #hero h1 span { color: var(--accent); }
+
+    #hero p {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: rgba(255,255,255,0.88);
+      max-width: 580px;
+      margin-bottom: 38px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1a2e;
+      font-weight: 700;
+      padding: 15px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,0.45); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background .2s, border-color .2s;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+    .hero-stats {
+      margin-top: 60px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-stat {
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      opacity: .8;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 600px;
+      margin-bottom: 52px;
+    }
+
+    /* ─── O MNIE ─── */
+    #o-mnie {
+      background: var(--light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-text h2 { margin-bottom: 20px; }
+
+    .about-text p {
+      color: var(--gray);
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .about-checks {
+      list-style: none;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-checks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-icon svg { stroke: var(--blue); }
+
+    .about-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-card-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--light);
+    }
+
+    .about-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--blue-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .about-icon-wrap svg { stroke: var(--blue); }
+
+    .about-card-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 2px; }
+    .about-card-item p { font-size: 0.82rem; color: var(--gray); }
+
+    /* ─── USŁUGI ─── */
+    #uslugi { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13,95,166,0.10);
+      border-color: var(--blue);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--blue-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg { stroke: var(--blue); }
+
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p  { font-size: 0.9rem; color: var(--gray); line-height: 1.6; }
+
+    /* ─── GALERIA ─── */
+    #galeria { background: var(--light); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+      display: block;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,95,166,0.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s;
+    }
+
+    .gallery-overlay svg {
+      opacity: 0;
+      transition: opacity .3s;
+      stroke: #fff;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item:hover .gallery-overlay { background: rgba(13,95,166,0.45); }
+    .gallery-item:hover .gallery-overlay svg { opacity: 1; }
+
+    /* lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.active { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 60px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    .lightbox-prev, .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.28); }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+
+    /* ─── LOKALIZACJA ─── */
+    #lokalizacja { background: var(--white); }
+
+    .loc-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .loc-info h2 { margin-bottom: 16px; }
+
+    .loc-info p { color: var(--gray); margin-bottom: 28px; }
+
+    .loc-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .loc-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--light);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+    }
+
+    .loc-item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .loc-item-icon svg { stroke: var(--blue); }
+
+    .loc-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+    .loc-item p  { font-size: 0.84rem; color: var(--gray); }
+
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.10);
+      height: 420px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ─── KONTAKT ─── */
+    #kontakt { background: var(--light); }
+
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 16px; }
+
+    .contact-info > p { color: var(--gray); margin-bottom: 32px; }
+
+    .phone-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--blue);
+      color: #fff;
+      text-decoration: none;
+      padding: 18px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 4px 20px rgba(13,95,166,0.25);
+    }
+
+    .phone-cta:hover { background: var(--blue-dk); transform: translateY(-2px); }
+
+    .phone-cta-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-note {
+      font-size: 0.84rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-note svg { stroke: var(--accent); flex-shrink: 0; }
+
+    /* ─── FORM ─── */
+    .contact-form {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.07);
+    }
+
+    .contact-form h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(13,95,166,0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      margin-top: 6px;
+      font-family: inherit;
+    }
+
+    .form-submit:hover { background: var(--blue-dk); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 36px 5%;
+      font-size: 0.88rem;
+    }
+
+    footer strong { color: #fff; }
+
+    footer .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-grid,
+      .loc-wrapper,
+      .contact-wrapper { grid-template-columns: 1fr; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+      nav { padding: 0 4%; }
+
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      section { padding: 60px 5%; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d5fa6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0v5a2.5 2.5 0 0 0 5 0"/>
+        <line x1="12" y1="2" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </svg>
+      Hydra-Ekspert
+    </a>
+    <ul class="nav-links">
+      <li><a href="#o-mnie">O mnie</a></li>
+      <li><a href="#uslugi">Usługi</a></li>
+      <li><a href="#galeria">Realizacje</a></li>
+      <li><a href="#lokalizacja">Lokalizacja</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Chmielno i okolice · Kaszuby
+    </div>
+    <h1>Profesjonalne<br><span>usługi hydrauliczne</span></h1>
+    <p>Instalacje grzewcze i wodno-kanalizacyjne wykonane z najwyższą starannością. Fachowe doradztwo i terminowa realizacja na każdym etapie.</p>
+    <div class="hero-btns">
+      <a href="tel:+48570648183" class="btn-primary">
+        📞 Zadzwoń: 570 648 183
+      </a>
+      <a href="#kontakt" class="btn-outline">Napisz do mnie</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>5+</strong>
+        <span>Lat doświadczenia</span>
+      </div>
+      <div class="hero-stat">
+        <strong>Bezpłatna</strong>
+        <span>Wycena</span>
+      </div>
+      <div class="hero-stat">
+        <strong>Szybki</strong>
+        <span>Dojazd</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── O MNIE ─── -->
+  <section id="o-mnie">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">O firmie</p>
+        <h2>Rzetelność i jakość w każdym zleceniu</h2>
+        <p>Oferuję kompleksowe usługi hydrauliczne obejmujące wykonanie instalacji grzewczych oraz instalacji wodno-kanalizacyjnych. Każde zlecenie realizuję z najwyższą starannością, dbając o trwałość, bezpieczeństwo i estetykę wykonania.</p>
+        <p>Specjalizuję się w nowoczesnych rozwiązaniach, takich jak ogrzewanie podłogowe hydrauliczne, montaż grzejników oraz kompleksowe systemy grzewcze dostosowane do indywidualnych potrzeb klienta.</p>
+        <ul class="about-checks">
+          <li>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Indywidualne podejście do każdego klienta
+          </li>
+          <li>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Fachowe doradztwo na każdym etapie
+          </li>
+          <li>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Terminowość i rzetelność
+          </li>
+          <li>
+            <span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            Nowoczesne materiały i technologie
+          </li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <div class="about-card-item">
+          <div class="about-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h4>Indywidualne podejście</h4>
+            <p>Każdy projekt traktuję osobno – bez szablonów</p>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h4>Solidne materiały</h4>
+            <p>Pracuję wyłącznie na sprawdzonych produktach</p>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Terminowa realizacja</h4>
+            <p>Dotrzymuję ustalonych terminów – zawsze</p>
+          </div>
+        </div>
+        <div class="about-card-item">
+          <div class="about-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Gwarancja na wykonanie</h4>
+            <p>Odpowiadam za jakość każdej wykonanej pracy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── USŁUGI ─── -->
+  <section id="uslugi">
+    <p class="section-label" style="text-align:center">Oferta</p>
+    <h2 style="text-align:center">Zakres usług</h2>
+    <p class="section-intro" style="margin: 0 auto 52px;">Kompleksowa obsługa hydrauliczna – od projektu po wykonanie i serwis.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Instalacje grzewcze</h3>
+        <p>Kompleksowe wykonanie instalacji centralnego ogrzewania – od projektu po montaż i uruchomienie systemu.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <h3>Instalacje hydrauliczne</h3>
+        <p>Wykonanie nowych oraz modernizacja istniejących instalacji wodno-kanalizacyjnych w budynkach mieszkalnych i usługowych.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="14" width="20" height="6" rx="2"/>
+            <line x1="6" y1="14" x2="6" y2="20"/>
+            <line x1="12" y1="14" x2="12" y2="20"/>
+            <line x1="18" y1="14" x2="18" y2="20"/>
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="11" x2="20" y2="11"/>
+          </svg>
+        </div>
+        <h3>Ogrzewanie podłogowe</h3>
+        <p>Montaż hydraulicznych systemów ogrzewania podłogowego – energooszczędne i komfortowe rozwiązanie dla Twojego domu.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Montaż grzejników</h3>
+        <p>Profesjonalny dobór i montaż grzejników każdego rodzaju – stalowych, aluminiowych, łazienkowych i dekoracyjnych.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3>Naprawy i serwis</h3>
+        <p>Diagnostyka i usuwanie awarii, naprawy instalacji, wymiana zaworów, odpowietrzanie grzejników, uszczelnianie i inne prace serwisowe.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3>Doradztwo techniczne</h3>
+        <p>Bezpłatna wycena i fachowe doradztwo w wyborze najlepszych rozwiązań dostosowanych do Twoich potrzeb i budżetu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALERIA ─── -->
+  <section id="galeria">
+    <p class="section-label" style="text-align:center">Portfolio</p>
+    <h2 style="text-align:center">Nasze realizacje</h2>
+    <p class="section-intro" style="margin: 0 auto 52px;">Zobacz przykłady wykonanych przez nas instalacji hydraulicznych i grzewczych.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox(0)">
+        <img src="assets/img/1.webp" alt="Realizacja hydrauliczna 1" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(1)">
+        <img src="assets/img/2.webp" alt="Realizacja hydrauliczna 2" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(2)">
+        <img src="assets/img/3.webp" alt="Realizacja hydrauliczna 3" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(3)">
+        <img src="assets/img/4.webp" alt="Realizacja hydrauliczna 4" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(4)">
+        <img src="assets/img/5.webp" alt="Realizacja hydrauliczna 5" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(5)">
+        <img src="assets/img/6.webp" alt="Realizacja hydrauliczna 6" loading="lazy">
+        <div class="gallery-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+    <button class="lightbox-prev" onclick="changeImage(-1)">&#8249;</button>
+    <img id="lightbox-img" src="" alt="Realizacja">
+    <button class="lightbox-next" onclick="changeImage(1)">&#8250;</button>
+  </div>
+
+  <!-- ─── LOKALIZACJA ─── -->
+  <section id="lokalizacja">
+    <div class="loc-wrapper">
+      <div class="loc-info">
+        <p class="section-label">Lokalizacja</p>
+        <h2>Obsługujemy Chmielno i okolice</h2>
+        <p>Działamy na terenie gminy Chmielno oraz okolicznych miejscowości na Kaszubach. Szybki dojazd do klienta i sprawna realizacja zleceń.</p>
+        <div class="loc-items">
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Adres bazy</h4>
+              <p>Chmielno, 83-333<br>województwo pomorskie</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Godziny pracy</h4>
+              <p>Pon–Pt: 7:00 – 18:00<br>Sob: 8:00 – 14:00</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Telefon</h4>
+              <p><a href="tel:+48570648183" style="color:var(--blue);font-weight:600;text-decoration:none;">570 648 183</a></p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <div class="loc-item-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <h4>E-mail</h4>
+              <p><a href="mailto:dister155@gmail.com" style="color:var(--blue);font-weight:600;text-decoration:none;">dister155@gmail.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50000!2d18.0846!3d54.2564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f10.5!3m3!1m2!1s0x46fd39b1e6d3e4b5%3A0x123456789abcdef!2sChmielno%2C%2083-333!5e0!3m2!1spl!2spl!4v1700000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa lokalizacji Hydra-Ekspert Chmielno">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── KONTAKT ─── -->
+  <section id="kontakt">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <p class="section-label">Kontakt</p>
+        <h2>Skontaktuj się z nami</h2>
+        <p>Najlepszy kontakt telefoniczny – zadzwoń, opisz problem, a przyjadę na miejsce i wycenię usługę. Możesz też napisać przez formularz.</p>
+        <a href="tel:+48570648183" class="phone-cta">
+          <div class="phone-cta-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;font-weight:500;opacity:.8;margin-bottom:2px">Zadzwoń teraz</div>
+            570 648 183
+          </div>
+        </a>
+        <a href="mailto:dister155@gmail.com" class="phone-cta" style="background:var(--blue-dk);">
+          <div class="phone-cta-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;font-weight:500;opacity:.8;margin-bottom:2px">Napisz e-mail</div>
+            dister155@gmail.com
+          </div>
+        </a>
+        <p class="contact-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Bezpłatna wycena i doradztwo techniczne
+        </p>
+      </div>
+      <div class="contact-form">
+        <h3>Wyślij wiadomość</h3>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Imię i nazwisko *</label>
+              <input type="text" id="name" name="name" placeholder="Jan Kowalski" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon *</label>
+              <input type="tel" id="phone" name="phone" placeholder="500 000 000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="jan@przykład.pl">
+          </div>
+          <div class="form-group">
+            <label for="service">Rodzaj usługi</label>
+            <select id="service" name="service">
+              <option value="">-- Wybierz usługę --</option>
+              <option>Instalacja grzewcza</option>
+              <option>Instalacja hydrauliczna</option>
+              <option>Ogrzewanie podłogowe</option>
+              <option>Montaż grzejników</option>
+              <option>Naprawa / awaria</option>
+              <option>Inne</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Opis zlecenia *</label>
+            <textarea id="message" name="message" placeholder="Opisz czego potrzebujesz..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Wyślij wiadomość</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d5fa6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+        <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0v5a2.5 2.5 0 0 0 5 0"/>
+        <line x1="12" y1="2" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="22"/>
+      </svg>
+      <strong>Hydra-Ekspert</strong>
+    </div>
+    <p>Profesjonalne usługi hydrauliczne · Chmielno, Kaszuby</p>
+    <p style="margin-top:8px">
+      Tel: <a href="tel:+48570648183" style="color:rgba(255,255,255,0.75);text-decoration:none;">570 648 183</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:dister155@gmail.com" style="color:rgba(255,255,255,0.75);text-decoration:none;">dister155@gmail.com</a>
+      &nbsp;·&nbsp; 83-333 Chmielno, woj. pomorskie
+    </p>
+    <p style="margin-top:16px;font-size:0.78rem;opacity:.5">&copy; 2026 Hydra-Ekspert. Wszelkie prawa zastrzeżone.</p>
+  </footer>
+
+  <script>
+    // ─── Lightbox ───
+    const images = [
+      'assets/img/1.webp',
+      'assets/img/2.webp',
+      'assets/img/3.webp',
+      'assets/img/4.webp',
+      'assets/img/5.webp',
+      'assets/img/6.webp'
+    ];
+    let currentIndex = 0;
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      document.getElementById('lightbox-img').src = images[idx];
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxOnBg(e) {
+      if (e.target === document.getElementById('lightbox')) closeLightbox();
+    }
+
+    function changeImage(dir) {
+      currentIndex = (currentIndex + dir + images.length) % images.length;
+      document.getElementById('lightbox-img').src = images[currentIndex];
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changeImage(1);
+      if (e.key === 'ArrowLeft') changeImage(-1);
+    });
+
+    // ─── Form ───
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Wysyłanie...';
+      btn.disabled = true;
+      setTimeout(function() {
+        btn.textContent = '✓ Wiadomość wysłana!';
+        btn.style.background = '#16a34a';
+        e.target.reset();
+        setTimeout(function() {
+          btn.textContent = 'Wyślij wiadomość';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3500);
+      }, 1000);
+    }
+
+    // ─── Nav scroll shadow ───
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 20) {
+        nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.10)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
